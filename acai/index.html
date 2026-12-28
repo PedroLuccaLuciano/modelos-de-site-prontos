@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Açaí em Joinville montado na hora | Cuia Roxa</title>
+<meta name="description" content="Açaí montado na hora em Joinville. Encha o copo na tela e peça pelo WhatsApp: R$ 12, R$ 16 ou R$ 20. Tigela 500 ml a R$ 22. Retirada ou entrega.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2A0B30">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Açaí em Joinville montado na hora | Cuia Roxa">
+<meta property="og:description" content="Site de demonstração. Empresa fictícia.">
+<!-- Ao publicar: trocar por URL completa -->
+<meta property="og:image" content="https://pedroluccaluciano.github.io/modelos-de-site-prontos/acai/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="demo">Site de demonstração. Empresa fictícia.</p>
+<main>
+<section class="topo" id="topo" aria-labelledby="titulo">
+  <header>
+    <a class="marca" href="#topo">Cuia Roxa</a>
+    <nav aria-label="Seções"><a href="#precos">Preços</a><a href="#como">Como pedir</a><a href="#duvidas">Dúvidas</a></nav>
+    <button type="button" class="botao" data-zap="geral">Pedir no WhatsApp</button>
+  </header>
+  <div class="intro">
+    <h1 id="titulo">Açaí em Joinville, montado por você</h1>
+    <p>Segure o botão e encha o copo.</p>
+  </div>
+  <div class="palco">
+    <p id="nome" aria-hidden="true"><span>monte o seu</span></p>
+    <canvas id="copo" aria-hidden="true"></canvas>
+    <p class="so-leitor">Copo de açaí que enche enquanto o botão é segurado</p>
+    <button type="button" class="servir acai" data-serve="acai"><b>Açaí</b><small>segure</small></button>
+    <button type="button" class="servir ninho" data-serve="ninho"><b>Creme</b><small>segure</small></button>
+    <div class="coberturas" role="group" aria-label="Coberturas, sem mudar o preço">
+      <button type="button" class="cob" data-cob="banana" aria-pressed="false">Banana</button>
+      <button type="button" class="cob" data-cob="granola" aria-pressed="false">Granola</button>
+    </div>
+  </div>
+  <div class="ficha">
+    <div class="diz" aria-live="polite" aria-atomic="true"><p id="frase"></p><p id="tamanho"></p></div>
+    <p id="dica">Dá para balançar o copo. Pode, ele aguenta.</p>
+    <div class="acoes">
+      <button type="button" id="por" class="botao cheio"></button>
+      <button type="button" id="esvaziar" class="botao">Esvaziar</button>
+    </div>
+  </div>
+</section>
+
+<section class="precos" id="precos" aria-labelledby="h-precos">
+  <h2 id="h-precos">Três copos e uma tigela</h2>
+  <ul class="tamanhos">
+    <li><canvas data-nivel="0.39" width="600" height="600" aria-hidden="true"></canvas><div><h3>Copo pequeno</h3><p class="preco">R$ 12</p><p>Fica abaixo da marca M do copo. Para a fome de meio de tarde.</p></div></li>
+    <li><canvas data-nivel="0.74" width="600" height="600" aria-hidden="true"></canvas><div><h3>Copo médio</h3><p class="preco">R$ 16</p><p>Vai da marca M até a G. O meio-termo.</p></div></li>
+    <li><canvas data-nivel="1" width="600" height="600" aria-hidden="true"></canvas><div><h3>Copo grande</h3><p class="preco">R$ 20</p><p>Da marca G até a boca. Para quem pulou o almoço.</p></div></li>
+    <li class="tigela" data-id="tigela" data-nome="Tigela 500 ml" data-preco="22"><img class="foto" src="img/acai-tigela-800.webp" srcset="img/acai-tigela-800.webp 800w, img/acai-tigela-1600.webp 1600w" sizes="(min-width: 1000px) 260px, 120px" width="800" height="800" loading="lazy" decoding="async" alt="Tigela de açaí roxo com granola e frutas vermelhas, vista de cima"><div><h3>Tigela 500 ml</h3><p class="preco">R$ 22</p><p>Açaí, granola e frutas vermelhas.</p></div></li>
+  </ul>
+  <div class="bebidas">
+    <p class="rotulo">Para acompanhar</p>
+    <div class="linha" data-id="suco" data-nome="Suco de laranja" data-preco="10"><p><b>Suco de laranja, R$ 10</b> Espremido na hora.</p></div>
+    <div class="linha" data-id="agua" data-nome="Água" data-preco="4"><p><b>Água, R$ 4</b> Com ou sem gás.</p></div>
+  </div>
+</section>
+
+<section class="sobre" aria-labelledby="h-cob">
+  <div class="cabeca">
+    <h2 id="h-cob">O que vai por cima (e no meio)</h2>
+    <p><b>Creme de leite em pó.</b> Vai em camada, do tanto que você segurar.</p>
+  </div>
+  <figure class="frutas"><img src="img/acai-banana-800.webp" srcset="img/acai-banana-800.webp 800w, img/acai-banana-1160.webp 1160w" sizes="(min-width: 1440px) 770px, (min-width: 1000px) 55vw, (min-width: 700px) 640px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt="Banana descascada e fatiada sobre uma tábua de madeira"><figcaption><b>Banana.</b> No copo, é só tocar no botão.</figcaption></figure>
+  <figure class="granola"><img src="img/acai-granola-perto-450.webp" width="450" height="300" loading="lazy" decoding="async" alt="Granola de perto, com aveia, castanhas e sementes de abóbora"><figcaption><b>Granola.</b> Na tigela já vem. No copo, é só tocar. Faz o barulho bom.</figcaption></figure>
+  <p class="nota">No copo, você escolhe as camadas e as coberturas, sem mudar o preço. A tigela já vem com granola e frutas vermelhas.</p>
+</section>
+
+<section class="como" id="como" aria-labelledby="h-como">
+  <h2 id="h-como">Pedir é rapidinho</h2>
+  <ol>
+    <li><p><b>Encha o copo.</b> Ou escolha a tigela na lista.</p></li>
+    <li><p><b>Ponha no pedido.</b> Quer outro? Encha de novo.</p></li>
+    <li><p><b>Mande no WhatsApp.</b> O pedido vai escrito, com o total.</p></li>
+    <li><p><b>Retire ou receba.</b> A gente confirma o tempo na conversa.</p></li>
+  </ol>
+  <a class="botao cheio" href="#topo">Montar meu copo</a>
+</section>
+
+<section class="horario" aria-labelledby="h-hora">
+  <div>
+    <h2 id="h-hora">Quando tem açaí</h2>
+    <p class="horas">13h às 22h</p>
+    <p>Todos os dias, das 13h às 22h (horário de exemplo).</p>
+    <div class="duas">
+      <p><b>Retirada:</b> peça antes e passe para buscar.</p>
+      <p><b>Entrega:</b> em Joinville. Bairro atendido e taxa a gente confirma no WhatsApp.</p>
+    </div>
+    <button type="button" class="botao cheio" data-zap="bairro">Perguntar sobre meu bairro</button>
+  </div>
+  <img class="foto" src="img/acai-fruto-800.webp" srcset="img/acai-fruto-800.webp 800w, img/acai-fruto-1600.webp 1600w" sizes="(min-width: 1000px) 42vw, calc(100vw - 32px)" width="800" height="1067" loading="lazy" decoding="async" alt="Cacho de açaí, o fruto roxo da palmeira">
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="h-duv">
+  <h2 id="h-duv">Perguntaram no balcão</h2>
+  <div class="lista">
+    <details><summary>Quanto custa o açaí?</summary><p>Copo de R$ 12, R$ 16 ou R$ 20. Tigela de 500 ml por R$ 22.</p></details>
+    <details><summary>Posso misturar açaí e creme?</summary><p>Pode. Segure um, depois o outro. As camadas ficam na ordem que você serviu.</p></details>
+    <details><summary>Entregam?</summary><p>Sim, em Joinville. Mande o bairro que a gente responde com a taxa.</p></details>
+    <details><summary>A taxa de entrega está no total?</summary><p>Não. O total é o dos itens. A taxa vem na conversa.</p></details>
+    <details><summary>Como pago?</summary><p>Pix, cartão ou dinheiro, na retirada ou na entrega (exemplo).</p></details>
+    <details><summary>Tem alergia a leite ou amendoim?</summary><p>Avise na mensagem antes de fechar. O creme de leite em pó leva leite.</p></details>
+  </div>
+</section>
+
+<section class="seu-pedido" id="seu-pedido" aria-labelledby="h-ped">
+  <h2 id="h-ped">Seu pedido</h2>
+  <div class="comanda">
+    <div id="cheio" hidden>
+      <ul id="lista"></ul>
+      <p class="total"><span>Total</span> <b id="total"></b></p>
+      <button type="button" class="botao cheio largo" data-zap="pedido">Pedir no WhatsApp</button>
+    </div>
+    <div id="vazio">
+      <svg viewBox="0 0 60 80" width="60" height="80" aria-hidden="true"><path d="M6 10h48l-6 62q-1 4-18 4t-18-4Z" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="30" cy="10" rx="24" ry="5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      <p>Ainda não tem nada aqui. O copo está esperando.</p>
+      <a class="botao cheio" id="montar" href="#topo">Montar meu copo</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="marca">Açaí Cuia Roxa</p>
+  <p>Joinville. Retirada e entrega.</p>
+  <p>Site de demonstração. Empresa fictícia.</p>
+  <p>Fotos de banco de imagens, usadas só para ilustrar.</p>
+  <p>Foto do cacho de açaí: <a href="https://commons.wikimedia.org/wiki/File:Starr-110330-3802-Euterpe_oleracea-fruit-Garden_of_Eden_Keanae-Maui_(24713088589).jpg" target="_blank" rel="noopener">Forest and Kim Starr</a>, <a href="https://creativecommons.org/licenses/by/3.0/us/" target="_blank" rel="license noopener">CC BY 3.0 US</a>, via Wikimedia Commons (recortada).</p>
+</footer>
+<aside class="barra" id="barra" aria-label="Resumo do pedido" hidden>
+  <p id="resumo" aria-live="polite"></p>
+  <button type="button" class="botao cheio" id="zap" data-zap="pedido">Pedir no WhatsApp</button>
+</aside>
+<dialog id="aviso-zap" aria-labelledby="h-dlg">
+  <div>
+    <h2 id="h-dlg">Demonstração</h2>
+    <p>Demonstração: no site real, este botão abre o WhatsApp com esta mensagem:</p>
+    <p id="msg"></p>
+    <button type="button" class="botao cheio largo" id="fechar">Fechar</button>
+  </div>
+</dialog>
+<script src="copo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

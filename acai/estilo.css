@@ -14,19 +14,19 @@ h3{font-size:1.375rem;line-height:1.2}
 :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
 .precos :focus-visible,.seu-pedido>:focus-visible,.barra :focus-visible,footer :focus-visible{outline-color:var(--creme)}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.demo{position:sticky;top:0;z-index:5;max-width:none;height:28px;line-height:28px;text-align:center;font-size:.8125rem;background:var(--tinta);color:var(--creme)}
+.demo{position:sticky;top:0;z-index:5;max-width:none;height:28px;line-height:28px;text-align:center;font-size:.875rem;background:var(--tinta);color:var(--creme)}
 
 /* botões */
-.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:2px solid var(--tinta);border-radius:99px;background:none;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .14s,color .14s,transform .14s}
+.botao{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:2px solid var(--tinta);border-radius:99px;background:none;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .14s,color .14s,transform .14s}
 .botao:hover{background:#2a0b301a}
 .botao:active{transform:scale(.97)}
 .botao.cheio{background:var(--tinta);color:var(--creme)}
-.botao.cheio:hover{background:var(--acai)}
+.botao.cheio:hover:not(:disabled){background:var(--acai)}
 .botao:disabled{border-style:dashed;background:none;color:var(--tinta);cursor:default;transform:none}
 .largo{width:100%}
 
 /* topo */
-.topo{height:calc(100svh - 28px);min-height:600px;max-height:940px;display:grid;grid-template-rows:56px auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:#D8C4F2;overflow:hidden;position:relative}
+.topo{height:calc(100vh - 28px);height:calc(100svh - 28px);min-height:600px;max-height:940px;display:grid;grid-template-rows:56px auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:#D8C4F2;overflow:hidden;position:relative}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--lado)}
 .marca{font:400 1.5rem/1 var(--bagel);text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 header nav{display:none}
@@ -38,8 +38,8 @@ h1{font-size:1.0625rem;line-height:1.25}
 #nome{position:absolute;top:8px;left:0;right:0;max-width:none;text-align:center;line-height:1;pointer-events:none}
 #nome span{display:inline-block;font-family:var(--bagel);letter-spacing:-.02em;white-space:nowrap;line-height:1}
 .palco canvas{position:absolute;bottom:0;left:50%;width:min(100cqh - 11vw,108vw);height:min(100cqh - 11vw,108vw);transform:translateX(-50%);touch-action:pan-y;cursor:grab}
-.servir{position:absolute;bottom:max(22%,64px);width:80px;height:92px;border:0;border-radius:50%/62% 62% 38% 38%;display:grid;place-content:center;line-height:1.2;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .14s,box-shadow .14s}
-.servir small{font-size:.8125rem}
+.servir{position:absolute;bottom:max(22%,76px);width:80px;height:92px;border:0;border-radius:50%/62% 62% 38% 38%;display:grid;place-content:center;line-height:1.2;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .14s,box-shadow .14s}
+.servir small{font-size:.875rem}
 .servir:hover{transform:translateY(-3px)}
 .servir[data-on]{transform:scale(.9)}
 .servir.acai{left:var(--lado);background:var(--acai);color:#fff}
@@ -47,9 +47,9 @@ h1{font-size:1.0625rem;line-height:1.25}
 .servir.acai[data-on]{box-shadow:0 0 0 6px transparent,0 0 0 10px var(--acai)}
 .servir.ninho[data-on]{box-shadow:0 0 0 6px transparent,0 0 0 10px var(--creme)}
 .coberturas{display:contents}
-.cob{position:absolute;bottom:4px;width:56px;height:56px;border-radius:50%;border:2px solid var(--tinta);background:#fff7ea66;font-size:.75rem;font-weight:700;cursor:pointer;transition:background-color .14s,color .14s,transform .14s}
-.cob[data-cob=banana]{left:calc(var(--lado) + 12px)}
-.cob[data-cob=granola]{right:calc(var(--lado) + 12px)}
+.cob{position:absolute;bottom:4px;width:68px;height:68px;padding:0;border-radius:50%;border:2px solid var(--tinta);background:#fff7ea66;font-size:.875rem;font-weight:700;cursor:pointer;transition:background-color .14s,color .14s,transform .14s}
+.cob[data-cob=banana]{left:calc(var(--lado) + 6px)}
+.cob[data-cob=granola]{right:calc(var(--lado) + 6px)}
 .cob:hover{background:var(--creme)}
 .cob:active{transform:scale(.94)}
 .cob[aria-pressed=true]{background:var(--tinta);color:var(--creme)}
@@ -63,8 +63,10 @@ h1{font-size:1.0625rem;line-height:1.25}
 .acoes .botao{white-space:nowrap}
 @media(max-width:420px){.acoes .botao{padding:0 14px;font-size:1rem}.barra{font-size:.9375rem}.barra .botao{padding:0 14px;font-size:.9375rem}}
 #resumo,.barra .botao{white-space:nowrap}
-@media(max-width:339px){.acoes{flex-wrap:wrap}#por{flex-basis:100%}#esvaziar{flex:1}}
+/* 320px: título e botões em uma linha só, para sobrar altura para o nome e o copo */
+@media(max-width:339px){h1{font-size:.9375rem}.acoes .botao{padding:0 9px;font-size:.875rem}.servir{height:84px}.tem-itens .topo{min-height:540px}}
 @media(max-width:999px) and (max-height:700px){.tem-itens .intro p{display:none}}
+@media(max-width:389px){.barra .resto{display:none}}
 .tem-itens .topo{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 
 /* seções */
@@ -72,7 +74,7 @@ main>section:not(.topo){padding:var(--respiro) max(var(--lado),(100% - 1344px)/2
 .precos{background:var(--tinta);color:var(--creme)}
 .tamanhos{margin-top:40px;display:grid;gap:32px}
 .tamanhos li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
-.tamanhos canvas{width:200px;height:200px;margin-left:-40px}
+.tamanhos canvas{width:200px;height:200px;margin-left:-49px} /* 24,5% do quadro: a borda do copo encosta na borda do texto */
 .preco{font:400 2.5rem/1.1 var(--bagel);margin:4px 0}
 .tigela .foto{width:120px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
 .quantos{display:flex;align-items:center;gap:12px}
@@ -135,13 +137,13 @@ footer{background:var(--tinta);color:var(--creme);padding:48px max(var(--lado),(
 .barra .botao:hover{background:#fff}
 @keyframes sobe{from{translate:0 100%}}
 
-dialog{margin:auto;width:min(460px,100vw - 32px);max-height:calc(100svh - 32px);border:0;border-radius:28px;background:var(--creme);color:var(--tinta);overscroll-behavior:contain}
+dialog{margin:auto;width:min(460px,100vw - 32px);max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);border:0;border-radius:28px;background:var(--creme);color:var(--tinta);overscroll-behavior:contain}
 dialog[open]{animation:abre .24s}
 dialog::backdrop{background:#2a0b30b3}
 dialog>div{padding:28px;display:grid;gap:16px}
 dialog h2{font-size:2rem}
 /* altura em linhas inteiras; a folga é borda, para a rolagem não cortar o texto nela */
-#msg{white-space:pre-wrap;overflow:auto;box-sizing:content-box;line-height:24px;max-height:round(down,40svh,24px);border:16px solid var(--folha);border-radius:20px 20px 4px 20px;background:var(--folha)}
+#msg{white-space:pre-wrap;overflow:auto;box-sizing:content-box;line-height:24px;max-height:40vh;max-height:round(down,40svh,24px);border:16px solid var(--folha);border-radius:20px 20px 4px 20px;background:var(--folha)}
 @keyframes abre{from{scale:.96;opacity:0}}
 
 @media(min-width:700px) and (max-width:999px){.tamanhos{grid-template-columns:1fr 1fr}.duas{grid-template-columns:1fr 1fr}.frutas{max-width:640px}}
@@ -162,7 +164,7 @@ dialog h2{font-size:2rem}
   .servir.acai{left:calc(50% - 382px)}
   .servir.ninho{right:calc(50% - 382px)}
   /* cada cobertura ao lado do botão de servir, por dentro, junto do copo */
-  .cob{width:72px;height:72px;font-size:.8125rem;bottom:30%}
+  .cob{width:72px;height:72px;bottom:30%}
   .cob[data-cob=banana]{left:calc(50% - 266px)}
   .cob[data-cob=granola]{right:calc(50% - 266px)}
   .ficha{position:absolute;inset:auto 0 0;padding:0 var(--lado) 24px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
@@ -173,8 +175,8 @@ dialog h2{font-size:2rem}
   .tem-itens .ficha{bottom:68px}
   .tamanhos{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;align-items:start}
   .tamanhos li{display:flex;flex-direction:column;align-items:flex-start}
-  .tamanhos canvas{width:100%;height:auto;margin:0}
-  .tigela .foto{width:80%;margin:8% 10% 7%}
+  .tamanhos canvas{width:100%;height:auto;margin:0 0 0 -24.5%}
+  .tigela .foto{width:80%;margin:8% 0 7%}
   .preco{font-size:4.5rem}
   h3{font-size:1.75rem}
   .bebidas{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}

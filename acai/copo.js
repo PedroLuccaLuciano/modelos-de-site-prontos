@@ -63,8 +63,8 @@ function desenharCopo(cx, W, H, e, t) {
   cx.restore();
   // 7 marcas de tamanho gravadas no vidro (0,40 e 0,75)
   for (const q of [.40, .75]) { const y = nivelY(q), m = meia(y); for (const [cor, d] of [['#2a0b3059', W * .003], ['#ffffffe6', 0]]) { cx.strokeStyle = cor; cx.lineWidth = W * .005; cx.beginPath(); cx.ellipse(C, y + d, m * .985, ry(y), 0, .50, 1.05); cx.stroke(); }
-    const x = C + m * .80, r = W * .021 * (e.pulso?.[q < .5 ? 'M' : 'G'] || 1), yy = y + ry(y) * .72; cx.fillStyle = '#fffffff0'; cx.beginPath(); cx.arc(x, yy, r, 0, 7); cx.fill();
-    cx.fillStyle = '#2a0b30'; cx.font = `700 ${W * .026}px Rubik, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(q < .5 ? 'M' : 'G', x, yy + W * .001); }
+    const x = C + m * .80, letra = Math.max(W * .026, 14 * (e.esc || 1)), r = letra * .81 * (e.pulso?.[q < .5 ? 'M' : 'G'] || 1), yy = y + ry(y) * .72; cx.fillStyle = '#fffffff0'; cx.beginPath(); cx.arc(x, yy, r, 0, 7); cx.fill();
+    cx.fillStyle = '#2a0b30'; cx.font = `700 ${letra}px Rubik, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(q < .5 ? 'M' : 'G', x, yy + W * .001); }
   // 8 contorno e boca
   corpo(Y0, Y1); cx.strokeStyle = '#ffffffc0'; cx.lineWidth = W * .006; cx.stroke();
   cx.beginPath(); cx.ellipse(C, Y0, meia(Y0), ry(Y0), 0, 0, Math.PI); cx.lineWidth = W * .009; cx.strokeStyle = '#fffffff0'; cx.stroke();

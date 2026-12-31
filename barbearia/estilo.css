@@ -21,15 +21,16 @@ h3{font-size:1.375rem;line-height:1.25}
 .escuro{color:var(--reboco)}
 .margem{padding-inline:max(var(--margem),(100% - 1296px)/2)}
 
-.demo{position:sticky;top:0;z-index:2;max-width:none;min-height:28px;display:grid;place-items:center;padding:0 8px;background:var(--friso);color:var(--reboco);font-size:.8125rem;text-align:center}
+.demo{position:sticky;top:0;z-index:2;max-width:none;min-height:28px;display:grid;place-items:center;padding:0 8px;background:var(--friso);color:var(--reboco);font-size:.875rem;text-align:center}
 .cabecalho{display:flex;justify-content:space-between;align-items:center;gap:12px;height:64px}
 .nome{font-size:1.375rem;letter-spacing:-.01em;line-height:1.2}
 
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-.link{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;color:inherit;text-decoration:underline 1px;text-underline-offset:4px}
+.link{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;background:none;border:0;color:inherit;text-decoration:underline 1px;text-underline-offset:4px}
 .link:hover,.link:active{text-decoration-thickness:2px}
 .cabecalho .link{font-weight:700}
-.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 28px;border:2px solid transparent;border-radius:4px;font-weight:700;line-height:1.25;text-align:center}
+.botao{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 28px;border:2px solid transparent;border-radius:4px;font-weight:700;line-height:1.25;text-align:center}
+@media (max-width:389px){.botao{padding-inline:12px}}
 .marcar{background:var(--sabonete);color:var(--tinta)}
 .marcar:hover{background:var(--sabonete-claro)}
 .marcar:active{background:var(--sabonete-escuro)}
@@ -87,7 +88,7 @@ dt,dd{font-size:clamp(1.625rem,1.15rem + 2.1vw,3rem);font-weight:500;line-height
 .fixo[hidden]{display:none}
 .fixo .botao{width:100%;min-height:48px}
 
-dialog{margin:auto;width:min(480px,100vw - 40px);max-height:calc(100dvh - 40px);border:0;border-top:6px solid var(--friso);border-radius:4px;background:var(--reboco);color:var(--tinta);overscroll-behavior:contain}
+dialog{margin:auto;width:min(480px,100vw - 40px);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);border:0;border-top:6px solid var(--friso);border-radius:4px;background:var(--reboco);color:var(--tinta);overscroll-behavior:contain}
 dialog::backdrop{background:rgb(20 40 43 / .7)}
 .zap-dentro{padding:28px}
 dialog h2{font-size:1.5rem}
@@ -102,7 +103,7 @@ body:has(dialog[open]){overflow:hidden}
   .cabecalho{height:80px}
   .grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 
-  .topo{position:relative;display:grid;grid-template-rows:62fr 38fr;height:clamp(600px,100svh - 108px,820px)}
+  .topo{position:relative;display:grid;grid-template-rows:62fr 38fr;height:clamp(600px,100vh - 108px,820px);height:clamp(600px,100svh - 108px,820px)}
   .topo-claro,.topo-oleo{min-height:0;padding-right:calc(30vw + var(--margem) + 24px)}
   .topo-claro{display:flex;flex-direction:column;justify-content:flex-end;padding-block:0 36px}
   .topo-oleo{padding-block:28px 0}

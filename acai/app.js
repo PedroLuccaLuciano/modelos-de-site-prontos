@@ -193,14 +193,15 @@ dlg.addEventListener('click', (e) => { if (e.target === dlg && e.detail < 2) dlg
 // ---------- 8. MEDIDAS ----------
 new ResizeObserver(() => {
   const d = Math.min(devicePixelRatio || 1, 2);
+  est.esc = d; // pontos do desenho por px da tela: a letra M/G nunca fica menor que 14px
   cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d;
-  ajustarNome(); desenharCopo(cx, cv.width, cv.height, est, 0); acordar();
+  ajustarNome(); desenharCopo(cx, cv.width, cv.height, est, 0); coposParados(); acordar();
 }).observe(cv);
 // três copos parados da tabela de preços: mesmo copo, muda o nível
 function coposParados() {
   $$('[data-nivel]').forEach((c) => {
     const n = +c.dataset.nivel;
-    desenharCopo(c.getContext('2d'), c.width, c.height, { camadas: [['acai', 0.45], ['ninho', 0.2], ['acai', 0.35]].map(([tipo, q]) => ({ tipo, q: q * n })), ang: 0, onda: 0 }, 0);
+    desenharCopo(c.getContext('2d'), c.width, c.height, { camadas: [['acai', 0.45], ['ninho', 0.2], ['acai', 0.35]].map(([tipo, q]) => ({ tipo, q: q * n })), ang: 0, onda: 0, esc: c.width / (c.clientWidth || c.width) }, 0);
   });
 }
 mostrar(); coposParados();
